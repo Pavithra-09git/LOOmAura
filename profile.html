@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoomAura Login</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-light">
+  <div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card shadow-sm p-4 rounded-4" style="max-width: 400px; width: 100%;">
+      <div class="text-center mb-4">
+        <i class="bi bi-person-circle fs-1 text-muted"></i>
+        <h4 class="fw-bold mt-2">Welcome Back</h4>
+        <p class="text-muted small">Log in to continue exploring LoomAura</p>
+      </div>
+      <form>
+        <div class="mb-3">
+          <label for="email" class="form-label text-muted">Email</label>
+          <input type="email" class="form-control rounded-3" id="email" placeholder="you@example.com" required />
+        </div>
+        <div class="mb-3">
+          <label for="password" class="form-label text-muted">Password</label>
+          <input type="password" class="form-control rounded-3" id="password" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-gradient w-100 rounded-3">Log In</button>
+      </form>
+      <p class="text-center mt-3 small text-muted">
+        New to LoomAura? <a href="#" class="text-decoration-none fw-semibold text-primary">Create account</a>
+      </p>
+    </div>
+  </div>
+</body>
+</html>

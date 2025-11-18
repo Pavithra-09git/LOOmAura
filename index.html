@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce</title>
+    <!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+     <link href="style.css" rel="stylesheet">
+     <style>
+  .trend-img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+    object-fit: cover;
+  }
+
+  .trend-img:hover {
+    transform: scale(1.05);
+  }
+
+  .inner-trend {
+    background-color: #f8f9fa;
+    padding: 1rem;
+    border-radius: 10px;
+    transition: box-shadow 0.3s ease;
+    height: 100%;
+  }
+
+  .inner-trend:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .inner-trend h6 {
+    font-weight: 600;
+    margin-top: 1rem;
+  }
+
+  .inner-trend p {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 0.3rem;
+  }
+
+  .btn-dark {
+    border-radius: 30px;
+    padding: 0.5rem 1.5rem;
+  }
+ 
+
+  .promo-section {
+    background-color: #fff;
+    padding: 4rem 1rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .promo-section img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    margin-bottom: 2rem;
+    transition: transform 0.3s ease;
+  }
+
+  .promo-section img:hover {
+    transform: scale(1.02);
+  }
+
+  .promo-section h3 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #212529;
+  }
+
+  .promo-section h6 {
+    font-size: 1.1rem;
+    color: #6c757d;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+
+  .promo-section .btn-dark {
+    padding: 0.6rem 2rem;
+    font-size: 1rem;
+    border-radius: 50px;
+    letter-spacing: 0.5px;
+    transition: background-color 0.3s ease;
+  }
+
+  .promo-section .btn-dark:hover {
+    background-color: #000;
+  }
+
+
+
+  .new-card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: #f8f9fa;
+  }
+
+  .new-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  }
+
+  .new-card img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-bottom: 1px solid #dee2e6;
+  }
+
+  .new-card .card-text {
+    padding: 1rem;
+    font-size: 0.95rem;
+    color: #333;
+    text-align: center;
+  }
+
+  .btn-dark {
+    border-radius: 50px;
+    padding: 0.6rem 2rem;
+    font-size: 1rem;
+  }
+  
+</style>
+
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg bg-body-light py-3">
+  <div class="container px-3">
+
+    <!-- Mobile Top Row -->
+    <div class="d-flex d-lg-none justify-content-between align-items-center w-100">
+      <!-- Left: Profile -->
+      <a class="nav-link" href="profile.html" title="Profile" aria-label="Profile">
+        <i class="bi bi-person fs-5"></i>
+      </a>
+
+      <!-- Center: Brand -->
+      <a class="navbar-brand fw-bold mx-auto text-center" href="#">LoomAura</a>
+
+      <!-- Right: Wishlist + Cart -->
+      <div class="d-flex gap-3">
+        <a class="nav-link" href="whises.html" title="Wishlist" aria-label="Wishlist">
+          <i class="bi bi-heart fs-5"></i>
+        </a>
+      <a class="nav-link" href="cart.html" title="Cart" aria-label="Cart">
+
+          <i class="bi bi-cart3 fs-5"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Search -->
+    <div class="input-group mt-3 d-lg-none">
+      <span class="input-group-text bg-white border-end-0">
+        <i class="bi bi-search text-muted"></i>
+      </span>
+      <input type="search" class="form-control border-start-0" placeholder="Search products...">
+    </div>
+
+    <!-- Desktop Navbar -->
+    <div class="d-none d-lg-flex justify-content-between align-items-center w-100">
+      <!-- Left: Brand -->
+      <a class="navbar-brand fw-bold" href="#">LoomAura</a>
+
+      <!-- Center: Nav Links + Search -->
+      <div class="d-flex align-items-center flex-grow-1 ms-4 gap-4">
+        <!-- Nav Links -->
+        <ul class="navbar-nav d-flex flex-row gap-4 mb-0">
+          <li class="nav-item">
+            <a class="nav-link active" href="#" aria-current="page">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="dress.html">Dress</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="topwear.html">Top Wear</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="bottomwear.html">Bottom Wear</a>
+          </li>
+        </ul>
+
+        <!-- Search Input (Compact) -->
+        <div class="input-group w-auto">
+          <span class="input-group-text bg-white border-end-0">
+            <i class="bi bi-search text-muted"></i>
+          </span>
+          <input type="search" class="form-control border-start-0 custom-input" placeholder="Search products...">
+        </div>
+      </div>
+
+      <!-- Right: Icons -->
+      <div class="d-flex gap-3 ms-4">
+        <a class="nav-link" href="whises.html" title="Wishlist" aria-label="Wishlist">
+          <i class="bi bi-heart fs-5"></i>
+        </a>
+        <a class="nav-link" href="cart.html" title="Cart" aria-label="Cart">
+          <i class="bi bi-cart3 fs-5"></i>
+        </a>
+        <a class="nav-link" href="profile.html" title="Profile" aria-label="Profile">
+          <i class="bi bi-person fs-5"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+
+<!-- <section class="hero-section container bg-secondary p-5 heroo">
+    <div class="container text-start inner-hero">
+        <!-- <h1 class="display-4 fw-bold text-light " >Timeless. Sustainable. You.</h1>
+        <p class="lead text-light">Minimalist fashion for every season.</p>
+          <p class=" fw-semibold text-light">
+    ✨ Free Shipping on Orders Over ₹999 – Limited Time Offer! ✨
+  </p>
+    <a href="#" class="btn btn-sm btn-outline-light">Shop Now</a>
+    </div> 
+
+</section> -->
+<section id="heroCarousel" class="carousel slide slide slidess container" data-bs-ride="carousel" data-bs-interval="2000" >
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="11.png" class="d-block w-100" alt="Fashion Banner 1">
+    </div>
+    <div class="carousel-item img2">
+      <img src="3.png" class="d-block w-100" alt="Fashion Banner 2">
+    </div>
+    <div class="carousel-item">
+      <img src="1.png" class="d-block w-100" alt="Fashion Banner 3">
+    </div>
+  
+    <div class="carousel-item">
+      <img src="22.png" class="d-block w-100" alt="Fashion Banner 3">
+    </div>
+    <div class="carousel-item">
+      <img src="Brown Modern Fashion Presentation.jpg" class="d-block w-100" alt="Fashion Banner 3">
+    </div>
+  </div>
+
+  <!-- Optional controls -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</section>
+<!-- <section>
+
+
+
+</section> -->
+<!-- <section class="text-center container">
+  <div>
+ <h3 class="p-5">Categories To Bag</h3> 
+ <div class="Categories p-5 gap-4 categories overflow-auto  " style="max-height: 100%;">
+   
+  <div class="card" style="width: 18rem;">
+  <a><img src="https://styleunion.in/cdn/shop/files/YWTO00106LILAC_1.jpg?v=1740665254&width=1200" class="card-img-top " alt="..."></a>
+ 
+  <div class="card-body text-center">
+      <h5 class="card-title">Crops</h5>
+
+  </div>
+  </div>
+
+ 
+ <div class="card" style="width: 18rem;">
+  <a><img src="https://styleunion.in/cdn/shop/files/WD00248BLACK_2.jpg?v=1752219244&width=800" class="card-img-top " alt="..."></a>
+ 
+  <div class="card-body text-center">
+      <h5 class="card-title">Dresses</h5>
+
+  </div>
+  </div>
+
+    <div class="card" style="width: 18rem;">
+  <a><img src="https://styleunion.in/cdn/shop/files/YWSH00046SAGE_1_585e27a7-4ae0-44c7-8228-a0b4725a7f10.jpg?v=1740660254&width=1200" class="card-img-top " alt="..."></a>
+ 
+  <div class="card-body text-center">
+      <h5 class="card-title">Shirts</h5>
+
+  </div>
+  </div>
+
+  
+      <div class="card" style="width: 18rem;">
+  <a><img src="https://styleunion.in/cdn/shop/files/EFK00245ROSE_1_06e3ea6b-7239-43c3-9819-b59a961a4bf8.jpg?v=1753803629&width=1200
+" class="card-img-top " alt="..."></a>
+ 
+  <div class="card-body text-center">
+      <h5 class="card-title">Kurta& Kurt Set</h5>
+
+  </div>
+  </div>
+  
+ 
+
+
+  
+     <div class="card" style="width: 18rem;">
+  <a><img src="https://styleunion.in/cdn/shop/files/YWGT00201RED_5.jpg?v=1749378426&width=1200" class="card-img-top " alt="..."></a>
+ 
+  <div class="card-body text-center">
+      <h5 class="card-title">Tees</h5>
+
+  </div>
+     </div>
+
+     
+   <div class="card" style="width: 18rem;">
+  <a><img src="https://styleunion.in/cdn/shop/files/WFJ00031MIDSTONE_5_81f322ee-5098-4803-ac65-685428bcc0ce.jpg?v=1745221025&width=1200" class="card-img-top " alt="..."></a>
+ 
+  <div class="card-body text-center">
+      <h5 class="card-title">Jeans</h5>
+
+  </div>
+  </div>
+
+  
+   <div class="card" style="width: 18rem;">
+  <a><img src=" https://styleunion.in/cdn/shop/files/YWSK00069SAND_5.jpg?v=1742929959&width=1200
+" class="card-img-top " alt="..."></a>
+ 
+  <div class="card-body text-center">
+      <h5 class="card-title">Skirt</h5>
+
+  </div>
+  </div>
+    
+
+  
+    <div class="card" style="width: 18rem;">
+  <a><img src="https://styleunion.in/cdn/shop/files/YWFP00033BROWN_1_4afd3503-7202-4642-b06f-43c9a610bd2a.jpg?v=1744100657&width=1200
+" class="card-img-top " alt="..."></a>
+ 
+  <div class="card-body text-center">
+      <h5 class="card-title">Casual bottom wear</h5>
+
+  </div>
+  </div>
+
+  
+    <div class="card" style="width: 18rem;">
+  <a><img src="https://styleunion.in/cdn/shop/files/WACT00043BLACK_2.jpg?v=1745492737&width=1200
+" class="card-img-top " alt="..."></a>
+ 
+  <div class="card-body text-center">
+      <h5 class="card-title">Jackets</h5>
+
+  </div>
+  </div>
+
+  
+<div class="card" style="width: 18rem;">
+  <a><img src=" https://styleunion.in/cdn/shop/products/LASO00038MIDSTONE_1.jpg?v=1740677699&width=1200
+" class="card-img-top " alt="..."></a>
+ 
+  <div class="card-body text-center">
+      <h5 class="card-title">Shorts</h5>
+
+  </div>
+  </div>
+
+ 
+  </div>
+
+ </div>
+
+</section>  -->
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Optional Custom Styling -->
+<style>
+  .category-section {
+    background-color: #fff;
+    padding: 4rem 1rem;
+  }
+
+  .category-section h3 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 3rem;
+    color: #212529;
+  }
+
+  .category-card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: #f8f9fa;
+    width: 18rem;
+    margin: 0 auto;
+  }
+
+  .category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  }
+
+  .category-card img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-bottom: 1px solid #dee2e6;
+  }
+
+  .category-card .card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 1rem;
+    color: #333;
+  }
+
+  .category-scroll {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+    scroll-snap-type: x mandatory;
+  }
+
+  .category-scroll::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .category-scroll::-webkit-scrollbar-thumb {
+    background-color: #ccc;
+    border-radius: 4px;
+  }
+
+  .category-scroll > .card {
+    scroll-snap-align: start;
+    flex: 0 0 auto;
+  }
+</style>
+
+<!-- Categories to Bag Section -->
+<section class="category-section container text-center">
+  <h3>Categories to Bag</h3>
+  <div class="category-scroll">
+
+    <!-- Card 1 -->
+    <div class="card category-card">
+      <a href="crop.html"><img src="https://styleunion.in/cdn/shop/files/YWTO00106LILAC_1.jpg?v=1740665254&width=1200" alt="Crops"></a>
+      <div class="card-body">
+        <h5 class="card-title">Crops</h5>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card category-card">
+      <a href="dress.html"><img src="https://styleunion.in/cdn/shop/files/WD00248BLACK_2.jpg?v=1752219244&width=800" alt="Dresses"></a>
+      <div class="card-body">
+        <h5 class="card-title">Dresses</h5>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card category-card">
+      <a href="shirt.html"><img src="https://styleunion.in/cdn/shop/files/YWSH00046SAGE_1_585e27a7-4ae0-44c7-8228-a0b4725a7f10.jpg?v=1740660254&width=1200" alt="Shirts"></a>
+      <div class="card-body">
+        <h5 class="card-title">Shirts</h5>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="card category-card">
+      <a href="kurta.html"><img src="https://styleunion.in/cdn/shop/files/EFK00245ROSE_1_06e3ea6b-7239-43c3-9819-b59a961a4bf8.jpg?v=1753803629&width=1200" alt="Kurta & Kurt Set"></a>
+      <div class="card-body">
+        <h5 class="card-title">Kurta & Kurt Set</h5>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="card category-card">
+      <a href="tee.html"><img src="https://styleunion.in/cdn/shop/files/YWGT00201RED_5.jpg?v=1749378426&width=1200" alt="Tees"></a>
+      <div class="card-body">
+        <h5 class="card-title">Tees</h5>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="card category-card">
+      <a href="jeans.html"><img src="https://styleunion.in/cdn/shop/files/WFJ00031MIDSTONE_5_81f322ee-5098-4803-ac65-685428bcc0ce.jpg?v=1745221025&width=1200" alt="Jeans"></a>
+      <div class="card-body">
+        <h5 class="card-title">Jeans</h5>
+      </div>
+    </div>
+
+    <!-- Card 7 -->
+    <div class="card category-card">
+      <a href="skirt.html"><img src="https://styleunion.in/cdn/shop/files/YWSK00069SAND_5.jpg?v=1742929959&width=1200" alt="Skirt"></a>
+      <div class="card-body">
+        <h5 class="card-title">Skirt</h5>
+      </div>
+    </div>
+
+    <!-- Card 8 -->
+    <div class="card category-card">
+      <a href="casual.html"><img src="https://styleunion.in/cdn/shop/files/YWFP00033BROWN_1_4afd3503-7202-4642-b06f-43c9a610bd2a.jpg?v=1744100657&width=1200" alt="Casual Bottom Wear"></a>
+      <div class="card-body">
+        <h5 class="card-title">Casual Bottom Wear</h5>
+      </div>
+    </div>
+
+    <!-- Card 9 -->
+    <div class="card category-card">
+      <a href="jackets.html"><img src="https://styleunion.in/cdn/shop/files/WACT00043BLACK_2.jpg?v=1745492737&width=1200" alt="Jackets"></a>
+      <div class="card-body">
+        <h5 class="card-title">Jackets</h5>
+      </div>
+    </div>
+
+    <!-- Card 10 -->
+    <div class="card category-card">
+      <a href="shorts.html"><img src="https://styleunion.in/cdn/shop/products/LASO00038MIDSTONE_1.jpg?v=1740677699&width=1200" alt="Shorts"></a>
+      <div class="card-body">
+        <h5 class="card-title">Shorts</h5>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+ <!--<section class="top-brand container p-5 gap-4">
+  <h3 class="text-center p-5">Elevate your Wardrobe</h3> 
+  <div class="top-brand-list">
+   
+      <div class="card" style="width: 18rem;">
+  <a><img src="summer-dresses.webp" class="card-img-top " alt="..."></a>
+  <div class="card-body">
+  
+  </div> 
+
+    </div>
+    <div class="card" style="width: 18rem;">
+  <a><img src="coord.webp" class="card-img-top " alt="..."></a></div>
+    <div class="card" style="width: 18rem;">
+  <a><img src="athleisure_d7ae3b94-8585-4d58-94f8-72ec900f0f53.webp" class="card-img-top " alt="..."></a>></div>
+    <div class="card" style="width: 18rem;">
+  <a><img src="Betty.webp" class="card-img-top " alt="..."></a></div>
+   
+  </div>  
+ </section>  -->
+
+
+
+ 
+
+<!-- Top Brand Section -->
+<section class="top-brand-section container">
+  <h3 class="text-center">Elevate Your Wardrobe</h3>
+  <div class="row g-4 justify-content-center">
+
+    <!-- Card 1 -->
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+      <div class="card top-brand-card">
+        <a href="dress.html"><img src="summer-dresses.webp" class="card-img-top" alt="Summer Dresses"></a>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+      <div class="card top-brand-card">
+        <a href="topwear.html"><img src="coord.webp" class="card-img-top" alt="Co-ord Sets"></a>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+      <div class="card top-brand-card">
+        <a href="crop.html"><img src="athleisure_d7ae3b94-8585-4d58-94f8-72ec900f0f53.webp" class="card-img-top" alt="Athleisure"></a>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+      <div class="card top-brand-card">
+        <a href="shirt.html"><img src="Betty.webp" class="card-img-top" alt="Betty Collection"></a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+<!-- What's New Section -->
+<section class="container py-5">
+  <h3 class="text-center mb-5 fw-bold">What's New</h3>
+  <div class="row g-4">
+
+    <!-- Item 1 -->
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+      <div class="card new-card">
+        <img src="https://styleunion.in/cdn/shop/files/WFJ00018MIDSTONE_1.jpg?v=1750689271&width=1200" alt="Multi Pocket Cargos">
+        <p class="card-text">Multi Pocket Tinted Street Cargos</p>
+      </div>
+    </div>
+
+    <!-- Item 2 -->
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+      <div class="card new-card">
+        <img src="https://styleunion.in/cdn/shop/files/YWSK00113OFFWHITE_1_ea7d2aa5-fc7a-49c7-a256-67928b7e8654.jpg?v=1743163069&width=1200" alt="Tropical Print Skirt">
+        <p class="card-text">Flare Fit Tropical Print Ankle Length High Rise Skirt</p>
+      </div>
+    </div>
+
+    <!-- Item 3 -->
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+      <div class="card new-card">
+        <img src="https://styleunion.in/cdn/shop/files/WATHL00015SAGE_1.jpg?v=1741593904&width=1200" alt="Patch Pocket Co-Set">
+        <p class="card-text">Solid High Rise Calf Length With Patch Pocket Detail Co-Set</p>
+      </div>
+    </div>
+
+    <!-- Item 4 -->
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+      <div class="card new-card">
+        <img src="https://styleunion.in/cdn/shop/files/YWFLT00200BEIGE_2.jpg?v=1754738547&width=1200" alt="Beige Co-Set">
+        <p class="card-text">Solid High Rise Calf Length With Patch Pocket Detail Co-Set</p>
+      </div>
+    </div>
+
+    
+
+  </div>
+
+  <!-- Explore Button -->
+  <div class="text-center mt-5">
+    <a href="kurta.html" class="btn btn-dark">Explore <i class="bi bi-arrow-right ms-2"></i></a>
+  </div>
+</section>
+
+ <!-- <section class="container p-5">
+   <h3 class="text-center p-5">What's New</h3> 
+  <div class="toplist">
+   
+    <div class="new">
+  <a><img src="https://styleunion.in/cdn/shop/files/WFJ00018MIDSTONE_1.jpg?v=1750689271&width=1200" class="card-img-top " alt="..."></a>
+ 
+    <p class="card-text">Multi Pocket Tinted Street Cargos</p>
+    </div> 
+ 
+
+
+  <div class="new">
+  <a><img src="https://styleunion.in/cdn/shop/files/YWSK00113OFFWHITE_1_ea7d2aa5-fc7a-49c7-a256-67928b7e8654.jpg?v=1743163069&width=1200" class="card-img-top " alt="..."></a>
+
+    <p class="card-text"> 
+Flare Fit Tropical Print Ankle Length High Rise Skirt</p>
+  
+
+  </div>
+   <div class="new">
+  <a><img src="https://styleunion.in/cdn/shop/files/WATHL00015SAGE_1.jpg?v=1741593904&width=1200"class="card-img-top " alt="..."></a>
+
+    <p class="card-text"> 
+ 
+Solid High Rise Calf Length With Patch Pocket Detail Co-Set</p>
+  
+
+</div>
+    <div class="new">
+  <a><img src="https://styleunion.in/cdn/shop/files/YWFLT00200BEIGE_2.jpg?v=1754738547&width=1200" class="card-img-top " alt="..."></a>
+ 
+    <p class="card-text"> 
+ 
+Solid High Rise Calf Length With Patch Pocket Detail Co-Set</p>
+  
+ 
+</div>
+ <div class="new">
+  <a><img src="https://styleunion.in/cdn/shop/files/WD00276ORANGERUST_1.jpg?v=1755936029&width=1200" class="card-img-top " alt="..."></a>
+ 
+    <p class="card-text"> 
+ 
+ 
+ 
+Schiffli Flared Dress</p>
+  
+ 
+</div>
+
+  </div>
+  <div class="text-center m-4">
+ <a class="btn btn-dark">Explore<i class="bi bi-arrow-right m-2"> </i></a>
+  </div>
+ </section> 
+
+
+  </section> -->
+ 
+ <!-- <section class="container p-5 mt-5 text-center">
+  <h3 class="p-5"></h3>
+  <img src="https://styleunion.in/cdn/shop/files/graphic_banner_700_x_200_px_1.png?v=1724162510&width=1200">
+<h3 class="m-4">Tee Up Your Style</h3>
+<h6 class="mb-4">Life is too short for boring tees.<br>
+Let the power of print take over!</h6>
+<a class="btn btn-dark">Shop Collection</a>
+
+ </section> -->
+<!-- Bootstrap CSS -->
+
+
+<!-- Beautiful Campaign Section -->
+<section class="promo-section container">
+  <img src="https://styleunion.in/cdn/shop/files/graphic_banner_700_x_200_px_1.png?v=1724162510&width=1200" alt="Graphic Banner">
+  <h3>Tee Up Your Style</h3>
+  <h6>
+    Life is too short for boring tees.<br>
+    Let the power of print take over!
+  </h6>
+  <a href="tee.html" class="btn btn-dark">Shop Collection</a>
+</section>
+
+
+ <!-- <section class="container mb-5 ">
+  <h3 class="text-center p-5">Trending In Western Wear</h3> 
+<div class="trending">
+  <div class="inner-trend">
+    <a href="#">
+      <img src="https://styleunion.in/cdn/shop/files/WD00089BLACK_5_0a5baabd-98ef-4ae6-89ef-806bde916136.jpg?v=1749562518&width=1200" class="trend-img">
+      <h6>Moss & Melanga</h6>
+      <p>The color of this season</p>
+      <p>+Explore</p>
+    </a>
+
+  </div>
+  <div class="inner-trend">
+    <a href="#">
+      <img src="https://styleunion.in/cdn/shop/files/IT00032OFFWHITE_1_b45a4600-b3c7-46be-a277-b1f8019c57de.jpg?v=1750688752&width=1200" class="trend-img">
+      <h6>Mode Blocking</h6>
+      <p>Your sofa to fright look</p>
+          <p>+Explore</p>
+    </a>
+  </div>
+  <div class="inner-trend">
+    <a href="#">
+      <img src="https://styleunion.in/cdn/shop/files/YWTO00201RED_2.jpg?v=1745492996&width=1200" class="trend-img">
+      <h6>Red Tops & Tees</h6>
+      <p>The unofficial things of things bold</p>
+          <p>+Explore</p>
+    </a>
+  </div>
+  <div class="inner-trend">
+    <a href="#">
+      <img src="https://styleunion.in/cdn/shop/products/LGT00132DUSTYBLUE_1.jpg?v=1740685007&width=1200" class="trend-img">
+      <h6>Smart dialy Wear Tees</h6>
+      <p>Smothing new for every day</p>
+          <p>+Explore</p>
+    </a>
+  </div>
+   <div class="inner-trend">
+    <a href="#">
+      <img src="https://styleunion.in/cdn/shop/files/NET00127CAROBBROWN_1.jpg?v=1741593640&width=1200" class="trend-img">
+      <h6>Eco friendly tyle</h6>
+      <p>when ethic meets aesthetics</p>
+          <p>+Explore</p>
+    </a>
+  </div>
+  
+
+</div>
+ </section> -->
+
+
+
+
+
+<!-- Trending Section -->
+<section class="container mb-5">
+  <h3 class="text-center py-5">Trending in Western Wear</h3>
+  <div class="row g-4">
+
+    <!-- Trend Item -->
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+      <div class="inner-trend text-center">
+        <a href="#" class="text-decoration-none text-dark">
+          <img src="https://styleunion.in/cdn/shop/files/WD00089BLACK_5_0a5baabd-98ef-4ae6-89ef-806bde916136.jpg?v=1749562518&width=1200" class="trend-img" alt="Moss & Melanga">
+          <h6>Moss & Melanga</h6>
+          <p>The color of the season</p>
+          <p><strong>+ Explore</strong></p>
+        </a>
+      </div>
+    </div>
+
+    <!-- Trend Item -->
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+      <div class="inner-trend text-center">
+        <a href="#" class="text-decoration-none text-dark">
+          <img src="https://styleunion.in/cdn/shop/files/IT00032OFFWHITE_1_b45a4600-b3c7-46be-a277-b1f8019c57de.jpg?v=1750688752&width=1200" class="trend-img" alt="Mode Blocking">
+          <h6>Woven</h6>
+          <p> staple in your wardrobe.</p>
+          <p><strong>+ Explore</strong></p>
+        </a>
+      </div>
+    </div>
+
+     <!-- Trend Item -->
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+      <div class="inner-trend text-center">
+        <a href="#" class="text-decoration-none text-dark">
+          <img src="https://styleunion.in/cdn/shop/files/WTO00136CREAM_2.jpg?v=1753433222&width=1200" class="trend-img" alt="Mode Blocking">
+          <h6>Mode Blocking</h6>
+          <p>Your sofa-to-street look</p>
+          <p><strong>+ Explore</strong></p>
+        </a>
+      </div>
+    </div>
+     <!-- Trend Item -->
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+      <div class="inner-trend text-center">
+        <a href="#" class="text-decoration-none text-dark">
+          <img src="https://styleunion.in/cdn/shop/files/LFJ00122OLIVE_1.jpg?v=1740671211&width=1200" class="trend-img" alt="Mode Blocking">
+          <h6> 
+Cargo Fit High Rise Jeans</h6>
+          <p> Pockets full of attitude. That’s the cargo way.
+</p>
+          <p><strong>+ Explore</strong></p>
+        </a>
+      </div>
+    </div>
+     <!-- Trend Item -->
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+      <div class="inner-trend text-center">
+        <a href="#" class="text-decoration-none text-dark">
+          <img src="https://styleunion.in/cdn/shop/files/WATHT00075OFFWHITE_1_4ac318dc-d6e7-4382-bddb-4422b24e83a1.jpg?v=1744034780&width=1200" class="trend-img" alt="Mode Blocking">
+          <h6>Mode Blocking</h6>
+          <p>Your sofa-to-street look</p>
+          <p><strong>+ Explore</strong></p>
+        </a>
+      </div>
+    </div>
+
+
+    <!-- Trend Item -->
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+      <div class="inner-trend text-center">
+        <a href="#" class="text-decoration-none text-dark">
+          <img src="https://styleunion.in/cdn/shop/files/YWTO00201RED_2.jpg?v=1745492996&width=1200" class="trend-img" alt="Red Tops & Tees">
+          <h6>Red Tops & Tees</h6>
+          <p>Bold is the new basic</p>
+          <p><strong>+ Explore</strong></p>
+        </a>
+      </div>
+    </div>
+
+    <!-- Trend Item -->
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+      <div class="inner-trend text-center">
+        <a href="#" class="text-decoration-none text-dark">
+          <img src="https://styleunion.in/cdn/shop/products/LGT00132DUSTYBLUE_1.jpg?v=1740685007&width=1200" class="trend-img" alt="Smart Daily Wear Tees">
+          <h6>Smart Daily Wear Tees</h6>
+          <p>Something new for every day</p>
+          <p><strong>+ Explore</strong></p>
+        </a>
+      </div>
+    </div>
+
+    <!-- Trend Item -->
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+      <div class="inner-trend text-center">
+        <a href="#" class="text-decoration-none text-dark">
+          <img src="https://styleunion.in/cdn/shop/files/NET00127CAROBBROWN_1.jpg?v=1741593640&width=1200" class="trend-img" alt="Eco-Friendly Style">
+          <h6>Eco-Friendly Style</h6>
+          <p>Where ethics meet aesthetics</p>
+          <p><strong>+ Explore</strong></p>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="bg-white text-dark border-top pt-5 pb-4 mt-5">
+  <div class="container p-5 ">
+    <div class="row gy-4 p-5">
+
+      <!-- Brand & Description -->
+      <div class="col-12 col-md-4">
+        <h5 class="fw-bold">LoomAura</h5>
+        <p class="small">Timeless fashion for modern women. Crafted with elegance, designed for confidence.</p>
+      </div>
+
+      <!-- Navigation -->
+      <div class="col-6 col-md-2">
+        <h6 class="text-uppercase fw-semibold">Shop</h6>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-dark text-decoration-none">New Arrivals</a></li>
+          <li><a href="#" class="text-dark text-decoration-none">Dresses</a></li>
+          <li><a href="#" class="text-dark text-decoration-none">Tops</a></li>
+          <li><a href="#" class="text-dark text-decoration-none">Bottom Wear</a></li>
+        </ul>
+      </div>
+
+      <!-- Info -->
+      <div class="col-6 col-md-2">
+        <h6 class="text-uppercase fw-semibold">Info</h6>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-dark text-decoration-none">About Us</a></li>
+          <li><a href="#" class="text-dark text-decoration-none">Contact</a></li>
+          <li><a href="#" class="text-dark text-decoration-none">Returns</a></li>
+          <li><a href="#" class="text-dark text-decoration-none">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="col-12 col-md-4">
+        <h6 class="text-uppercase fw-semibold">Stay in Touch</h6>
+        <form class="d-flex flex-column flex-sm-row">
+          <input type="email" class="form-control me-sm-2 mb-2 mb-sm-0" placeholder="Email address" required>
+          <button class="btn btn-dark" type="submit">Subscribe</button>
+        </form>
+        <div class="mt-3">
+          <a href="#" class="text-dark me-3"><i class="fab fa-instagram fa-lg"></i></a>
+          <a href="#" class="text-dark me-3"><i class="fab fa-facebook-f fa-lg"></i></a>
+          <a href="#" class="text-dark me-3"><i class="fab fa-pinterest-p fa-lg"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="row mt-4">
+      <div class="col text-center">
+        <p class="small mb-0">&copy; 2025 LoomAura. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+ 
+    
+<!-- Mobile Footer Nav -->
+<!-- Mobile Footer Nav: Single Line -->
+<footer class=" fixed-bottom bg-white d-lg-none ">
+  <div class="d-flex align-items-center flex-grow-1 ms-4 gap-4 ">
+      <!-- Nav Links -->
+      <ul class="navbar-nav d-flex flex-row gap-4 mb-0">
+        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Dress</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Top Wear</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Bottom wear</a></li>
+      </ul>
+
+      <!-- Search Input -->
+     
+    </div>
+</footer>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+  
+</body>
+</html>

@@ -1,0 +1,22 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.btn-gradient {
+  background: linear-gradient(to right, #e0c3fc, #8ec5fc);
+  color: white;
+  font-weight: 600;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  transition: transform 0.2s ease;
+}
+
+.btn-gradient:hover {
+  transform: scale(1.02);
+  opacity: 0.95;
+}
+
+.card {
+  background-color: #fff;
+  border: none;
+}

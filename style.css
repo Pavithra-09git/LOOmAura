@@ -1,0 +1,66 @@
+.nav{
+    color: navy;
+}
+.slide{
+          /* Prevents tiling */
+  width: 100%;                             /* Full width of parent container */
+  height: 70vh;                           /* Full height of the viewport */
+
+}
+.fs-custom{
+    font-size: 1.3rem;
+}
+.custom-input {
+  width: 100px;
+  
+}
+.slidess{
+  height: 50%;
+}
+.categories{
+    display: grid;
+  grid-template-columns: repeat(10,1fr);
+  width: 100%;
+  gap: 5px;
+}
+
+.top-brand-list{
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  width: 100%;
+}
+@media (max-width: 576px) {
+  .navbar .nav-link {
+    padding: 0.05rem;
+  }
+  .form-control {
+    font-size: 0.9rem;
+  }
+
+}
+
+.Categories {
+  scroll-snap-type: x mandatory;
+}
+.card {
+  scroll-snap-align: start;
+}
+
+.trending{
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+}
+.inner-trend{
+  /* text-align: center; */
+  width: 250px;
+  height: 250px;
+}
+.trend-img{
+  width: 100%;
+}
+
+.toplist{
+  display: grid;
+   grid-template-columns: repeat(5,1fr);
+   gap: 20px;
+}
